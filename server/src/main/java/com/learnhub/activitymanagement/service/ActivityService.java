@@ -10,6 +10,7 @@ import com.learnhub.activitymanagement.entity.enums.*;
 import com.learnhub.activitymanagement.repository.ActivityMarkdownRepository;
 import com.learnhub.activitymanagement.repository.ActivityQueryResult;
 import com.learnhub.activitymanagement.repository.ActivityRepository;
+import com.learnhub.activitymanagement.repository.projection.MarkdownMetadataProjection;
 import com.learnhub.documentmanagement.entity.PDFDocument;
 import com.learnhub.documentmanagement.repository.PDFDocumentRepository;
 import com.learnhub.documentmanagement.service.DocxCacheService;
@@ -534,6 +535,20 @@ public class ActivityService {
 
 	private ActivityResponse mapToResponse(Activity activity, boolean includeSourcePdf,
 			boolean includeMarkdownContent) {
+		ActivityResponse response = mapCommonFields(activity, includeSourcePdf);
+		response.setMarkdowns(mapLatestMarkdowns(activity, includeMarkdownContent));
+		if (hasBoardImage(activity)) {
+			response.setThumbnailUrl("/api/activities/" + activity.getId() + "/thumbnail");
+		}
+		return response;
+	}
+
+	/**
+	 * Map all response fields that do not require navigating the (potentially
+	 * large) markdown collection. Callers set markdowns and the thumbnail URL
+	 * separately, either from the entity graph or from a lightweight projection.
+	 */
+	private ActivityResponse mapCommonFields(Activity activity, boolean includeSourcePdf) {
 		ActivityResponse response = new ActivityResponse();
 		response.setId(activity.getId());
 		response.setName(activity.getName());
@@ -560,15 +575,41 @@ public class ActivityService {
 				.collect(Collectors.toList());
 		response.setDocuments(docResponses);
 
-		response.setMarkdowns(mapLatestMarkdowns(activity, includeMarkdownContent));
-		if (hasBoardImage(activity)) {
-			response.setThumbnailUrl("/api/activities/" + activity.getId() + "/thumbnail");
-		}
 		response.setStatus(
 				activity.getStatus() != null ? activity.getStatus().name() : ActivityStatus.PUBLISHED.name());
 		response.setGenerationError(activity.getGenerationError());
 
 		return response;
+	}
+
+	/**
+	 * Map an activity for the drafts listing using markdown metadata from a
+	 * projection instead of the entity's lazy {@code markdowns} collection. This
+	 * avoids loading every markdown's full {@code content} (e.g. base64 board
+	 * images) into memory, which could otherwise exhaust heap when many drafts
+	 * exist.
+	 */
+	private ActivityResponse mapToDraftResponse(Activity activity, List<MarkdownMetadataProjection> markdowns) {
+		ActivityResponse response = mapCommonFields(activity, true);
+		response.setMarkdowns(mapLatestMarkdownMetadata(markdowns));
+		boolean hasBoardImage = markdowns.stream()
+				.anyMatch(m -> m.getType() == MarkdownType.BOARD_IMAGE && m.getHasContent());
+		if (hasBoardImage) {
+			response.setThumbnailUrl("/api/activities/" + activity.getId() + "/thumbnail");
+		}
+		return response;
+	}
+
+	private List<MarkdownResponse> mapLatestMarkdownMetadata(List<MarkdownMetadataProjection> markdowns) {
+		Map<String, MarkdownMetadataProjection> latestByType = markdowns.stream()
+				.filter(m -> m.getType() != null)
+				.sorted(Comparator.comparing(MarkdownMetadataProjection::getCreatedAt,
+						Comparator.nullsLast(Comparator.naturalOrder())).reversed())
+				.collect(Collectors.toMap(m -> m.getType().getValue(), m -> m, (existing, ignored) -> existing,
+						LinkedHashMap::new));
+		return latestByType.values().stream()
+				.map(m -> new MarkdownResponse(m.getId(), m.getType().getValue(), null, m.isLandscape()))
+				.collect(Collectors.toList());
 	}
 
 	private ActivityResponse mapToSummaryResponse(Activity activity, Set<UUID> boardImageActivityIds,
@@ -665,7 +706,14 @@ public class ActivityService {
 	public List<ActivityResponse> getDraftActivities() {
 		List<Activity> drafts = activityRepository
 				.findByStatusInOrderByCreatedAtDesc(List.of(ActivityStatus.PENDING, ActivityStatus.DRAFT));
-		return drafts.stream().map(a -> mapToResponse(a, true)).collect(Collectors.toList());
+		List<UUID> draftIds = drafts.stream().map(Activity::getId).collect(Collectors.toList());
+		Map<UUID, List<MarkdownMetadataProjection>> markdownsByActivity = draftIds.isEmpty()
+				? Map.of()
+				: activityMarkdownRepository.findMetadataByActivityIdIn(draftIds).stream()
+						.collect(Collectors.groupingBy(MarkdownMetadataProjection::getActivityId));
+		return drafts.stream()
+				.map(a -> mapToDraftResponse(a, markdownsByActivity.getOrDefault(a.getId(), List.of())))
+				.collect(Collectors.toList());
 	}
 
 	@Transactional
