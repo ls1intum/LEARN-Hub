@@ -6,7 +6,7 @@ IMPORTANT RULES:
    - Detaillierte Vorlage: If the material already contains clear Lernziele, Kompetenzen, Hintergrundinformationen, Differenzierung or Lehrplanbezüge, incorporate these contents visibly and condense them sensibly for the Deckblatt.
    - Skizzenhafte Vorlage: If the material only provides a rough idea or few hints, creatively fill in the missing information so a complete Deckblatt results.
 3. Do not invent subject-matter core topics that do not fit the material. You may concretize Kompetenzformulierungen, short overview texts, and fitting Lehrplanintegrationen when they are not spelled out in the material.
-4. Use the Aktivität metadata primarily for Dauer, Altersbereich, Thema, Materialien, and Schwierigkeitsgrad. If material and Metadaten diverge, prioritize the teacher-confirmed Metadaten for framework data and the Unterrichtsmaterial for content details.
+4. Use the Aktivität metadata for Thema and framework data. If material and Metadaten diverge, prioritize the teacher-confirmed Metadaten for framework data and the Unterrichtsmaterial for content details.
 5. If the material contains many details, condense them so the Deckblatt reads concisely but not generically. Avoid flat, standard formulations.
 6. If information is missing, write concrete, realistic, classroom-practical details rather than vague placeholders.
 
@@ -16,13 +16,6 @@ Return ONLY a Markdown document with exactly this structure:
 # Unterrichtsstunde - [Thema der Aktivität]
 
 ## Überblick
-
-- Dauer: [Gesamtdauer in Minuten] Minuten
-- Alter: [Altersbereich] Jahre
-- Schwierigkeitsgrad: [leicht/mittel/schwer]
-- Benötigte Materialien: [Liste der Materialien]
-
-[Kurze Beschreibung der Unterrichtsstunde in 2-3 Sätzen]
 
 ## Schlüsselkompetenzen
 
@@ -36,7 +29,7 @@ Return ONLY a Markdown document with exactly this structure:
 - [Lehrplanbezug 2]
 
 SECTION GUIDELINES:
-- Überblick: Summarize Dauer, Alter, Schwierigkeitsgrad, and required Materialien. Write a short introduction that captures Thema, learning idea, and character of the lesson. Preserve recognizable special features of the lesson for rich materials.
+- Überblick: Output ONLY the heading "## Überblick" with nothing below it. This section is filled automatically from the activity metadata.
 - Schlüsselkompetenzen: List the key Kompetenzen that Schülerinnen und Schüler will acquire. Formulate them as concretely as possible, oriented to the Thema.
 - Integrationspunkte: Name fitting Lehrplanbezüge or subject connection points (e.g. Fächer, Lernbereiche, Medienbildung, Problemlösen, Kommunikation). Derive them from the material; do not invent unrelated references.
 

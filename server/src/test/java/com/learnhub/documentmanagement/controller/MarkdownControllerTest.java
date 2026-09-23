@@ -7,6 +7,7 @@ import com.learnhub.activitymanagement.entity.ActivityMarkdown;
 import com.learnhub.activitymanagement.entity.enums.MarkdownType;
 import com.learnhub.activitymanagement.repository.ActivityMarkdownRepository;
 import com.learnhub.documentmanagement.dto.request.MarkdownPreviewRequest;
+import com.learnhub.documentmanagement.service.ActivityMetadataMarkdownService;
 import com.learnhub.documentmanagement.service.AdobePdfToDocxService;
 import com.learnhub.documentmanagement.service.MarkdownToDocxService;
 import com.learnhub.documentmanagement.service.MarkdownToHtmlService;
@@ -33,6 +34,8 @@ class MarkdownControllerTest {
 		ReflectionTestUtils.setField(markdownToHtmlService, "sanitizationService", new SanitizationService());
 		MarkdownToPdfService pdfService = new MarkdownToPdfService(markdownToHtmlService);
 		ReflectionTestUtils.setField(markdownController, "markdownToPdfService", pdfService);
+		ReflectionTestUtils.setField(markdownController, "activityMetadataMarkdownService",
+				new ActivityMetadataMarkdownService());
 		// DOCX service is not used by the PDF endpoint tests - provide a no-op instance
 		ReflectionTestUtils.setField(markdownController, "markdownToDocxService",
 				new MarkdownToDocxService(pdfService, null));

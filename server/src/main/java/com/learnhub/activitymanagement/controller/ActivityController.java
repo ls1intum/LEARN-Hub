@@ -17,11 +17,14 @@ import com.learnhub.activitymanagement.dto.response.MessageResponse;
 import com.learnhub.activitymanagement.dto.response.MetadataExtractionResponse;
 import com.learnhub.activitymanagement.dto.response.RecommendationsResponse;
 import com.learnhub.activitymanagement.entity.ActivityMarkdown;
+import com.learnhub.activitymanagement.entity.enums.MarkdownType;
 import com.learnhub.activitymanagement.repository.ActivityMarkdownRepository;
 import com.learnhub.activitymanagement.service.ActivityDraftService;
 import com.learnhub.activitymanagement.service.ActivityService;
 import com.learnhub.activitymanagement.service.DraftSseService;
 import com.learnhub.activitymanagement.service.RecommendationService;
+import com.learnhub.documentmanagement.service.ActivityMetadataMarkdownService;
+import com.learnhub.documentmanagement.service.ActivityMetadataMarkdownService.ActivityMetadata;
 import com.learnhub.documentmanagement.service.DocxCacheService;
 import com.learnhub.documentmanagement.service.LLMService;
 import com.learnhub.documentmanagement.service.MarkdownToDocxService;
@@ -111,6 +114,9 @@ public class ActivityController {
 
 	@Autowired
 	private DocxCacheService docxCacheService;
+
+	@Autowired
+	private ActivityMetadataMarkdownService activityMetadataMarkdownService;
 
 	@Autowired
 	private ActivityMarkdownRepository markdownRepository;
@@ -482,6 +488,7 @@ public class ActivityController {
 	private List<byte[]> buildOrderedPdfParts(ActivityResponse activity) {
 
 		String activityName = activity.getName() != null ? activity.getName() : "";
+		ActivityMetadata metadata = ActivityMetadata.from(activity);
 
 		List<byte[]> parts = new ArrayList<>();
 		if (activity.getMarkdowns() == null) {
@@ -493,7 +500,9 @@ public class ActivityController {
 				if (type.equals(md.getType()) && md.getContent() != null && !md.getContent().trim().isEmpty()) {
 					boolean exerciseSheet = "exercise".equals(md.getType());
 					boolean isBoardImage = "board_image".equals(md.getType());
-					parts.add(markdownToPdfService.renderMarkdownToPdf(md.getContent(), md.isLandscape(), activityName,
+					String content = activityMetadataMarkdownService.apply(md.getContent(),
+							MarkdownType.fromValue(md.getType()), metadata);
+					parts.add(markdownToPdfService.renderMarkdownToPdf(content, md.isLandscape(), activityName,
 							exerciseSheet, isBoardImage));
 				}
 			}
@@ -511,10 +520,12 @@ public class ActivityController {
 		if (activity.getMarkdowns() == null) {
 			return;
 		}
+		ActivityMetadata metadata = ActivityMetadata.from(activity);
 		for (String type : MARKDOWN_TYPE_ORDER) {
 			for (MarkdownResponse md : activity.getMarkdowns()) {
 				if (type.equals(md.getType()) && md.getContent() != null && !md.getContent().trim().isEmpty()) {
-					markdowns.add(md.getContent());
+					markdowns.add(activityMetadataMarkdownService.apply(md.getContent(),
+							MarkdownType.fromValue(md.getType()), metadata));
 					landscapes.add(md.isLandscape());
 					exerciseSheets.add("exercise".equals(md.getType()));
 					areBoardImages.add("board_image".equals(md.getType()));

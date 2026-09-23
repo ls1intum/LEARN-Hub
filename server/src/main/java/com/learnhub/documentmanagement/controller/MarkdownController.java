@@ -4,6 +4,8 @@ import com.learnhub.activitymanagement.entity.ActivityMarkdown;
 import com.learnhub.activitymanagement.entity.enums.MarkdownType;
 import com.learnhub.activitymanagement.repository.ActivityMarkdownRepository;
 import com.learnhub.documentmanagement.dto.request.MarkdownPreviewRequest;
+import com.learnhub.documentmanagement.service.ActivityMetadataMarkdownService;
+import com.learnhub.documentmanagement.service.ActivityMetadataMarkdownService.ActivityMetadata;
 import com.learnhub.documentmanagement.service.DocxCacheService;
 import com.learnhub.documentmanagement.service.MarkdownToDocxService;
 import com.learnhub.documentmanagement.service.MarkdownToPdfService;
@@ -48,6 +50,9 @@ public class MarkdownController {
 	@Autowired
 	private DocxCacheService docxCacheService;
 
+	@Autowired
+	private ActivityMetadataMarkdownService activityMetadataMarkdownService;
+
 	@GetMapping("/capabilities")
 	@PreAuthorize("permitAll()")
 	@Operation(summary = "Server capabilities", description = "Returns which export features are available based on server configuration")
@@ -67,10 +72,11 @@ public class MarkdownController {
 			if (markdown == null) {
 				return ResponseEntity.status(404).body(ErrorResponse.of("Markdown not found"));
 			}
-			String content = markdown.getContent();
-			if (content == null || content.trim().isEmpty()) {
+			if (markdown.getContent() == null || markdown.getContent().trim().isEmpty()) {
 				return ResponseEntity.status(404).body(ErrorResponse.of("Markdown content is empty"));
 			}
+			String content = activityMetadataMarkdownService.apply(markdown.getContent(), markdown.getType(),
+					ActivityMetadata.from(markdown.getActivity()));
 
 			String activityName = markdown.getActivity() != null ? markdown.getActivity().getName() : "";
 			String documentTitle = buildDocumentTitle(activityName, markdown.getType().getValue());
@@ -112,10 +118,11 @@ public class MarkdownController {
 			if (markdown == null) {
 				return ResponseEntity.status(404).body(ErrorResponse.of("Markdown not found"));
 			}
-			String content = markdown.getContent();
-			if (content == null || content.trim().isEmpty()) {
+			if (markdown.getContent() == null || markdown.getContent().trim().isEmpty()) {
 				return ResponseEntity.status(404).body(ErrorResponse.of("Markdown content is empty"));
 			}
+			String content = activityMetadataMarkdownService.apply(markdown.getContent(), markdown.getType(),
+					ActivityMetadata.from(markdown.getActivity()));
 
 			boolean exerciseSheet = markdown.getType() == MarkdownType.EXERCISE;
 			String activityName = markdown.getActivity() != null ? markdown.getActivity().getName() : "";
@@ -158,6 +165,9 @@ public class MarkdownController {
 			}
 
 			// Preview uses landscape by default; orientation param is optional
+			markdown = activityMetadataMarkdownService.apply(markdown, parseMarkdownType(request.getMarkdownType()),
+					ActivityMetadata.from(request.getMetadata()));
+
 			String orientation = request.getOrientation();
 			boolean landscape = orientation == null || !"portrait".equalsIgnoreCase(orientation);
 			String activityName = request.getActivityName();
@@ -178,6 +188,17 @@ public class MarkdownController {
 		} catch (Exception e) {
 			logger.error("POST /api/markdowns/preview-pdf - Failed: {}", e.getMessage());
 			return ResponseEntity.status(500).body(ErrorResponse.of("Failed to render preview PDF: " + e.getMessage()));
+		}
+	}
+
+	private MarkdownType parseMarkdownType(String type) {
+		if (type == null || type.isBlank()) {
+			return null;
+		}
+		try {
+			return MarkdownType.fromValue(type);
+		} catch (IllegalArgumentException e) {
+			return null;
 		}
 	}
 

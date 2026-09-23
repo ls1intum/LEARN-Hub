@@ -309,6 +309,10 @@ public class ActivityService {
 
 		sanitizeActivityMetadata(activity);
 		Activity saved = activityRepository.save(activity);
+		// Rendered documents embed the activity metadata, so cached DOCX files are
+		// stale even when the markdown content itself did not change.
+		docxCacheService.evictForActivity(id,
+				saved.getMarkdowns().stream().map(ActivityMarkdown::getId).filter(Objects::nonNull).toList());
 		return mapToResponse(saved, false);
 	}
 
@@ -601,8 +605,7 @@ public class ActivityService {
 	}
 
 	private List<MarkdownResponse> mapLatestMarkdownMetadata(List<MarkdownMetadataProjection> markdowns) {
-		Map<String, MarkdownMetadataProjection> latestByType = markdowns.stream()
-				.filter(m -> m.getType() != null)
+		Map<String, MarkdownMetadataProjection> latestByType = markdowns.stream().filter(m -> m.getType() != null)
 				.sorted(Comparator.comparing(MarkdownMetadataProjection::getCreatedAt,
 						Comparator.nullsLast(Comparator.naturalOrder())).reversed())
 				.collect(Collectors.toMap(m -> m.getType().getValue(), m -> m, (existing, ignored) -> existing,
@@ -711,8 +714,7 @@ public class ActivityService {
 				? Map.of()
 				: activityMarkdownRepository.findMetadataByActivityIdIn(draftIds).stream()
 						.collect(Collectors.groupingBy(MarkdownMetadataProjection::getActivityId));
-		return drafts.stream()
-				.map(a -> mapToDraftResponse(a, markdownsByActivity.getOrDefault(a.getId(), List.of())))
+		return drafts.stream().map(a -> mapToDraftResponse(a, markdownsByActivity.getOrDefault(a.getId(), List.of())))
 				.collect(Collectors.toList());
 	}
 

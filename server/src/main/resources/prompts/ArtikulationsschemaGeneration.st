@@ -28,10 +28,6 @@ Return ONLY a Markdown document with exactly this structure:
 
 # Artikulationsschema
 
-**Thema:** [Thema derived from the material]
-**Klassenstufe:** [Klassenstufe/Alter if mentioned, otherwise "k.A."]
-**Dauer:** [Total Dauer in minutes if mentioned, otherwise estimate]
-
 | Zeit | Phase | Handlungsschritte | Sozialform | Kompetenzen | Medien/Material |
 |------|-------|-------------------|------------|-------------|-----------------|
 | ... | (+) Lernatmosphäre schaffen | ... | ... | ... | ... |
@@ -40,6 +36,8 @@ Return ONLY a Markdown document with exactly this structure:
 | ... | (I) Informieren | ... | ... | ... | ... |
 | ... | (V) Verarbeiten | ... | ... | ... | ... |
 | ... | (A) Auswerten | ... | ... | ... | ... |
+
+Do NOT add Thema, Klassenstufe, or Dauer lines between the title and the table - they are filled in automatically from the activity metadata.
 
 COLUMN GUIDELINES:
 - Zeit: Duration of the phase (e.g. "5 min", "15 min")

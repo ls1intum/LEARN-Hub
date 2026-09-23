@@ -336,14 +336,38 @@ export const ActivityEditPage: React.FC = () => {
 
   // ─── Preview Rendering ──────────────────────────────────────────
 
-  const renderPreviewLandscape = useCallback(
+  // Cover sheet and lesson plan embed the activity metadata on render; pass the
+  // current (possibly unsaved) metadata so the preview matches the download.
+  const renderPreviewCoverSheet = useCallback(
+    (markdown: string) =>
+      apiService.previewMarkdownPdf(
+        markdown,
+        "portrait",
+        savedMetadata?.name || activity?.name || "",
+        false,
+        false,
+        "cover_sheet",
+        (savedMetadata ?? activity ?? undefined) as
+          | Record<string, unknown>
+          | undefined,
+      ),
+    [activity, savedMetadata],
+  );
+
+  const renderPreviewLessonPlan = useCallback(
     (markdown: string) =>
       apiService.previewMarkdownPdf(
         markdown,
         "landscape",
         savedMetadata?.name || activity?.name || "",
+        false,
+        false,
+        "lesson_plan",
+        (savedMetadata ?? activity ?? undefined) as
+          | Record<string, unknown>
+          | undefined,
       ),
-    [activity?.name, savedMetadata?.name],
+    [activity, savedMetadata],
   );
 
   const renderPreviewPortrait = useCallback(
@@ -775,14 +799,14 @@ export const ActivityEditPage: React.FC = () => {
                 <MarkdownEditorWithPreview
                   value={coverSheetMarkdown}
                   onChange={setCoverSheetMarkdown}
-                  renderPreviewFn={renderPreviewPortrait}
+                  renderPreviewFn={renderPreviewCoverSheet}
                 />
               )}
               {activeMarkdownTab === "lesson_plan" && (
                 <MarkdownEditorWithPreview
                   value={lessonPlanMarkdown}
                   onChange={setLessonPlanMarkdown}
-                  renderPreviewFn={renderPreviewLandscape}
+                  renderPreviewFn={renderPreviewLessonPlan}
                 />
               )}
               {activeMarkdownTab === "background_knowledge" && (

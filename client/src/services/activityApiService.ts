@@ -364,6 +364,8 @@ export const ActivityApi = {
     activityName?: string,
     exerciseSheet?: boolean,
     boardImage?: boolean,
+    markdownType?: string,
+    metadata?: Record<string, unknown>,
   ) {
     const response = await authService.makeAuthenticatedRequest(
       "/api/markdowns/preview-pdf",
@@ -376,6 +378,8 @@ export const ActivityApi = {
           activityName,
           exerciseSheet,
           boardImage,
+          markdownType,
+          metadata,
         }),
       },
     );
