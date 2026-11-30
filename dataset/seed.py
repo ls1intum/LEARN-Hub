@@ -245,7 +245,7 @@ def upload_pdf(base_url: str, session: "requests.Session", pdf_path: Path, timeo
         resp = session.post(
             f"{base_url}/api/activities/upload-and-create-pending",
             files={"pdf_file": (pdf_path.name, f, "application/pdf")},
-            data={"generateMetadata": str(generate_metadata).lower()},
+            data={"generateMetadata": str(generate_metadata).lower(), "markdownTypes": ""},
             headers=csrf_headers(session),
             timeout=timeout,
         )
