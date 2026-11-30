@@ -291,7 +291,7 @@ public class ActivityController {
 	public ResponseEntity<ActivityResponse> uploadAndCreatePending(@RequestParam("pdf_file") MultipartFile pdfFile,
 			@RequestParam(value = "generateMetadata", defaultValue = "true") boolean generateMetadata,
 			@RequestParam(value = "markdownTypes", required = false) List<String> markdownTypes) {
-		List<String> resolvedTypes = (markdownTypes == null || markdownTypes.isEmpty())
+		List<String> resolvedTypes = markdownTypes == null
 				? ALL_MARKDOWN_TYPES
 				: markdownTypes;
 		logger.info(
