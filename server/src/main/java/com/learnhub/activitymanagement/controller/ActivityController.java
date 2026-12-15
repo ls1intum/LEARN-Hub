@@ -291,9 +291,7 @@ public class ActivityController {
 	public ResponseEntity<ActivityResponse> uploadAndCreatePending(@RequestParam("pdf_file") MultipartFile pdfFile,
 			@RequestParam(value = "generateMetadata", defaultValue = "true") boolean generateMetadata,
 			@RequestParam(value = "markdownTypes", required = false) List<String> markdownTypes) {
-		List<String> resolvedTypes = (markdownTypes == null || markdownTypes.isEmpty())
-				? ALL_MARKDOWN_TYPES
-				: markdownTypes;
+		List<String> resolvedTypes = markdownTypes == null ? ALL_MARKDOWN_TYPES : markdownTypes;
 		logger.info(
 				"POST /api/activities/upload-and-create-pending called with file={}, generateMetadata={}, markdownTypes={}",
 				pdfFile.getOriginalFilename(), generateMetadata, resolvedTypes);

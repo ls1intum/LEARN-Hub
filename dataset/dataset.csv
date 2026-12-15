@@ -1,4 +1,4 @@
-filename,name,source,ageMin,ageMax,format,resourcesNeeded,bloomLevel,durationMinMinutes,durationMaxMinutes,mentalLoad,physicalEnergy,prepTimeMinutes,cleanupTimeMinutes,topics,description,deckblattMarkdown,artikulationsschemaMarkdown,hintergrundwissenMarkdown
+filename,name,source,ageMin,ageMax,format,resourcesNeeded,bloomLevel,durationMinMinutes,durationMaxMinutes,mentalLoad,physicalEnergy,prepTimeMinutes,cleanupTimeMinutes,topics,description,coverSheetMarkdown,lessonPlanMarkdown,backgroundKnowledgeMarkdown
 barefoot-howcomputerslearn.pdf,How Computers Learn,Barefoot,6,8,hybrid,computers|stationery,understand,50,60,medium,low,15,5,patterns,Pupils explore how Artificial Intelligence works by creating a training data set of cat and dog drawings to 'teach' a computer. The activity combines digital demonstrations with hands-on art to demonstrate how computers use patterns to learn and identify objects. Students also analyze how limited data can lead to AI mistakes emphasizing the importance of variety in data sets.,"# Unterrichtsstunde - How Computers Learn
 
 ## Überblick

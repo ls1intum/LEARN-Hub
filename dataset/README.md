@@ -37,11 +37,16 @@ This directory contains the activity dataset and tooling used to seed the LEARN-
 
 These columns are populated via `seed.py export` after activities have been seeded and markdowns generated on the server.
 
-| Column | Description |
-|---|---|
-| `deckblattMarkdown` | Cover page markdown |
-| `artikulationsschemaMarkdown` | Lesson structure (AVIVA+) markdown |
-| `hintergrundwissenMarkdown` | Background knowledge markdown |
+| Column                        | Description                    |
+|-------------------------------|--------------------------------|
+| `coverSheetMarkdown`          | Cover page markdown*           |
+| `lessonPlanMarkdown`          | Lesson structure (AVIVA+)*     |
+| `backgroundKnowledgeMarkdown` | Background knowledge markdown* |
+| `boardImageMarkdown`          | Board image markdown           |
+| `exerciseMarkdown`            | Exercise sheet markdown        |
+| `exerciseSolutionMarkdown`    | Exercise solution markdown     |
+
+\* required
 
 ## Dataset statistics
 

@@ -14,7 +14,7 @@ LEARN-Hub has three moving parts that you run locally:
 
 The typical loop is:
 
-1. **Once:** install prerequisites, copy `example.env` → `.env`, start PostgreSQL in Docker, run migrations, (optionally) seed demo data.
+1. **Once:** install prerequisites, copy `example.env` → `.env`, start PostgreSQL in Docker, (optionally) seed demo data.
 2. **Every day:** `make dev` from the repo root to run client + server together. The Vite client hot-reloads on save; restart the server to pick up Java changes.
 3. **Before committing:** `make format` and `make test`.
 
@@ -28,7 +28,6 @@ Ensure you have the following tools installed:
 - **Maven 3.9+** - Required for building (or use included wrapper `./mvnw`)
 - **npm** - Required for running the client locally
 - **Docker** - Required for running PostgreSQL locally
-- **LibreOffice** - Required when running the Spring Boot server locally because DOCX generation uses `soffice`
 
 ### Verifying Prerequisites
 
@@ -41,18 +40,8 @@ npm -version
 
 # Check Docker version
 docker --version
-
-# Check LibreOffice / soffice availability
-soffice --version
 ```
 
-On macOS, install LibreOffice with:
-
-```bash
-brew install --cask libreoffice
-```
-
-The local development profile expects LibreOffice at `/Applications/LibreOffice.app/Contents/MacOS/soffice`.
 
 ## Environment Variables
 
@@ -66,7 +55,7 @@ cp example.env .env
 
 - `PDF_PATH` - an existing folder on your machine where uploaded PDFs are stored
 - `LLM_API_KEY` - API key for the OpenAI-compatible chat endpoint (needed for activity creation; leave the default `LLM_BASE_URL` / `LLM_MODEL_NAME` unless you use your own model)
-- `INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD` - a known admin login created by the seeder (see [Database Seeding](#3-database-seeding-optional-but-recommended))
+- `INITIAL_ADMIN_EMAIL` / `INITIAL_ADMIN_PASSWORD` - a known admin login created by the seeder (see [Database Seeding](#4-database-seeding-optional-but-recommended))
 
 Required only if you need teacher email verification / credential emails:
 - `EMAIL_ADDRESS` - the from address on login emails
@@ -92,44 +81,29 @@ This will:
 - Resolve Java dependencies for the Spring Boot server
 - Install npm dependencies for the React client
 
-`make setup` does not install LibreOffice. Install that separately before starting the server locally.
 
 ### 2. Database Setup
 
 Start the PostgreSQL database using Docker Compose:
 
 ```bash
-docker compose -f docker/compose.yml up postgres -d
+docker compose --env-file .env -f docker/compose.yml up postgres -d
 ```
-
-Run migrations (create db tables):
-
-```bash
-make db-migrate
-```
-
-### 3. Database Seeding (Optional but Recommended)
-
-To populate the database with demo data, set this in your `.env`:
-
-```properties
-DB_SEED_ENABLED=true
-```
-
-Then start the server (next step). The seeder will:
-- Load the full dataset if `dataset/dataset.csv` and `dataset/pdfs/` are present, otherwise fall back to a handful of demo activities
-- Create an initial **admin** user so you can log in immediately
 
 **Set a known admin login** so you don't have to dig through the logs. Add these to your `.env` before the first start:
 
 ```properties
+DB_SEED_ENABLED=true
 INITIAL_ADMIN_EMAIL=admin@learnhub.com
 INITIAL_ADMIN_PASSWORD=choose-a-strong-password
 ```
 
 If you leave them blank, the seeder generates a random admin password and prints it to the server logs on first startup. Either way, log in via the **Password Login** tab at [http://localhost:3001/login](http://localhost:3001/login).
 
-### 4. Run
+Then start the server. Migrations run automatically on server start.
+
+
+### 3. Run
 
 Run both client and server locally:
 
@@ -155,6 +129,27 @@ cd client
 npm run dev
 ```
 
+
+### 4. Database Seeding (Optional but Recommended)
+
+To populate the database with the demo dataset, you need to run the `seed.py` script while the server is running.
+
+```bash
+python3 dataset/seed.py seed --email <INITIAL_ADMIN_EMAIL> --password <INITIAL_ADMIN_PASSWORD>
+```
+
+The script requires the `requests` library. You might need to install it first:
+
+```bash
+pip install requests
+```
+
+This will create a set of demo activities, including their markdowns from `dataset.csv` without calling the LLM.
+If you want to generate markdowns via the LLM instead, add `--generate-markdown` to the command.
+
+If the `--email` flag is absent, the script uses `admin@learnhub.com`.
+
+
 ## Verification
 
 Once the server is running, verify the setup:
@@ -175,7 +170,7 @@ Once the server is running, verify the setup:
 To stop the database:
 
 ```bash
-docker compose -f docker/compose.yml down
+docker compose --env-file .env -f docker/compose.yml down
 ```
 
 To stop the server, press `Ctrl+C` in the terminal where it's running.
@@ -195,25 +190,15 @@ SERVER_PORT=5002
 Check if PostgreSQL is running:
 
 ```bash
-docker compose -f docker/compose.yml ps
+docker compose --env-file .env -f docker/compose.yml ps
 ```
 
 If not running, start it:
 
 ```bash
-docker compose -f docker/compose.yml up postgres -d
+docker compose --env-file .env -f docker/compose.yml up postgres -d
 ```
 
-### Flyway Migration Errors
-
-If you encounter migration errors, you can clean and reapply:
-
-```bash
-make db-clean
-make db-migrate
-```
-
-**Warning**: This will delete all data in the database.
 
 ### Java Version Mismatch
 
@@ -234,10 +219,8 @@ export JAVA_HOME=/path/to/java21
 To run the entire stack (PostgreSQL + Spring Boot + React) in Docker:
 
 ```bash
-docker compose -f docker/compose.yml up --build
+docker compose --env-file .env -f docker/compose.yml up --build
 ```
-
-The server Docker image already installs LibreOffice (`libreoffice-writer`), so no extra host setup is required for containerized runs.
 
 Access:
 - Client: http://localhost:3001
