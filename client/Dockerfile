@@ -21,7 +21,7 @@ RUN --mount=type=cache,target=/root/.npm \
 # Copy source code (changes invalidate cache only from here)
 COPY src ./src
 COPY public ./public
-COPY index.html vite.config.ts tsconfig.json tailwind.config.js postcss.config.js eslint.config.js ./
+COPY index.html vite.config.ts tsconfig.json eslint.config.js ./
 
 # Build the application
 RUN npm run build

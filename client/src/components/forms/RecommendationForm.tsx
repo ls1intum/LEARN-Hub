@@ -367,7 +367,7 @@ export const RecommendationForm: React.FC<RecommendationFormProps> = ({
         return (
           <div className="space-y-4">
             <div className="flex items-center justify-between rounded-lg border bg-card p-4">
-              <div className="space-y-0.5">
+              <div className="flex flex-col gap-0.5">
                 <Label className="text-base font-medium">
                   {t("recommendationForm.allowLessonPlans")}
                 </Label>
@@ -398,7 +398,7 @@ export const RecommendationForm: React.FC<RecommendationFormProps> = ({
                   }}
                 />
                 <div className="flex items-center justify-between rounded-lg border bg-card p-4">
-                  <div className="space-y-0.5">
+                  <div className="flex flex-col gap-0.5">
                     <Label className="text-base font-medium">
                       {t("recommendationForm.includeBreaks")}
                     </Label>
@@ -434,7 +434,7 @@ export const RecommendationForm: React.FC<RecommendationFormProps> = ({
             style={{ width: `${((currentStep + 1) / TOTAL_STEPS) * 100}%` }}
           />
         </div>
-        <span className="text-sm text-muted-foreground flex-shrink-0">
+        <span className="text-sm text-muted-foreground shrink-0">
           {currentStep + 1} / {TOTAL_STEPS}
         </span>
       </div>
@@ -457,7 +457,7 @@ export const RecommendationForm: React.FC<RecommendationFormProps> = ({
 
           {step.tip && (
             <div className="mt-6 flex items-start gap-2.5 text-sm text-muted-foreground">
-              <Info className="h-4 w-4 text-primary/70 mt-0.5 flex-shrink-0" />
+              <Info className="h-4 w-4 text-primary/70 mt-0.5 shrink-0" />
               <span>
                 <span className="font-semibold text-foreground">
                   {t("recommendationFormGuided.tip")}
@@ -488,7 +488,7 @@ export const RecommendationForm: React.FC<RecommendationFormProps> = ({
                 >
                   <div
                     className={cn(
-                      "w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0 mt-0.5 transition-all",
+                      "w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5 transition-all",
                       idx < currentStep && "bg-primary text-primary-foreground",
                       idx === currentStep &&
                         "bg-primary text-primary-foreground ring-2 ring-primary/25 ring-offset-1 ring-offset-card",
@@ -502,7 +502,7 @@ export const RecommendationForm: React.FC<RecommendationFormProps> = ({
                       idx + 1
                     )}
                   </div>
-                  <div className="min-w-0 flex-1 min-h-[2rem]">
+                  <div className="min-w-0 flex-1 min-h-8">
                     <p
                       className={cn(
                         "line-clamp-2 text-sm font-medium leading-tight",
@@ -515,7 +515,7 @@ export const RecommendationForm: React.FC<RecommendationFormProps> = ({
                     </p>
                     <p
                       className={cn(
-                        "mt-0.5 min-h-[1rem] line-clamp-1 text-xs",
+                        "mt-0.5 min-h-4 line-clamp-1 text-xs",
                         idx < currentStep && "font-medium text-primary",
                         idx === currentStep && "text-muted-foreground",
                         idx > currentStep && "invisible",

@@ -46,7 +46,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
           <img
             src={activity.thumbnailUrl}
             alt=""
-            className={`h-full w-full object-cover transition-[transform,opacity] duration-300 group-hover:scale-[1.02] ${imgLoaded ? "opacity-100" : "opacity-0"}`}
+            className={`h-full w-full object-cover transition-[scale,opacity] duration-300 group-hover:scale-102 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
             onLoad={() => setImgLoaded(true)}
           />
         </div>

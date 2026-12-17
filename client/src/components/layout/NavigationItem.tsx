@@ -51,7 +51,7 @@ export const NavigationItem: React.FC<NavigationItemProps> = ({
     >
       <Icon
         className={cn(
-          "h-4 w-4 flex-shrink-0",
+          "h-4 w-4 shrink-0",
           isActive
             ? "text-primary"
             : "text-muted-foreground group-hover:text-foreground",

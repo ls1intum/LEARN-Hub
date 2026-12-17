@@ -15,11 +15,11 @@ const BASE64 = "A".repeat(400);
 const IMAGE_DATA_URI = `data:image/png;base64,${BASE64}`;
 const MARKDOWN_WITH_IMAGE = `# Titel\n\n![pic](${IMAGE_DATA_URI})\n`;
 
-function renderEditor(
-  overrides: Partial<ComponentProps<typeof MarkdownEditorWithPreview>> = {},
-) {
+type EditorProps = ComponentProps<typeof MarkdownEditorWithPreview>;
+
+function renderEditor(overrides: Partial<EditorProps> = {}) {
   const onChange = vi.fn();
-  const renderPreviewFn = vi.fn(
+  const renderPreviewFn = vi.fn<EditorProps["renderPreviewFn"]>(
     async () => new Blob(["%PDF-1.4"], { type: "application/pdf" }),
   );
   const utils = render(
@@ -101,7 +101,9 @@ describe("MarkdownEditorWithPreview - PDF preview", () => {
 describe("MarkdownEditorWithPreview - image regeneration", () => {
   it("invokes onRegenerateImage when the regenerate control is used", async () => {
     const user = userEvent.setup();
-    const onRegenerateImage = vi.fn(async () => `![pic](${IMAGE_DATA_URI})`);
+    const onRegenerateImage = vi.fn<
+      NonNullable<EditorProps["onRegenerateImage"]>
+    >(async () => `![pic](${IMAGE_DATA_URI})`);
     renderEditor({ onRegenerateImage });
 
     // Regeneration toolbar only appears in source mode.

@@ -378,9 +378,9 @@ const LibraryWithFiltersMockup: React.FC = () => (
                   </span>
                 </div>
                 <div className="relative h-2 bg-muted rounded-full">
-                  <div className="absolute left-[25%] right-[30%] top-0 bottom-0 bg-primary rounded-full" />
-                  <div className="absolute left-[25%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background shadow" />
-                  <div className="absolute right-[30%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background shadow" />
+                  <div className="absolute left-1/4 right-3/10 top-0 bottom-0 bg-primary rounded-full" />
+                  <div className="absolute left-1/4 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background shadow-sm" />
+                  <div className="absolute right-3/10 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background shadow-sm" />
                 </div>
               </div>
               <div className="space-y-3">
@@ -394,9 +394,9 @@ const LibraryWithFiltersMockup: React.FC = () => (
                   </span>
                 </div>
                 <div className="relative h-2 bg-muted rounded-full">
-                  <div className="absolute left-[10%] right-[40%] top-0 bottom-0 bg-primary rounded-full" />
-                  <div className="absolute left-[10%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background shadow" />
-                  <div className="absolute right-[40%] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background shadow" />
+                  <div className="absolute left-1/10 right-2/5 top-0 bottom-0 bg-primary rounded-full" />
+                  <div className="absolute left-1/10 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background shadow-sm" />
+                  <div className="absolute right-2/5 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background shadow-sm" />
                 </div>
               </div>
             </div>
@@ -409,7 +409,7 @@ const LibraryWithFiltersMockup: React.FC = () => (
                 Aktivitätsmerkmale
               </p>
               <div className="grid grid-cols-4 gap-4">
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-muted-foreground">
                     Format
                   </span>
@@ -429,7 +429,7 @@ const LibraryWithFiltersMockup: React.FC = () => (
                     ))}
                   </div>
                 </div>
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-muted-foreground">
                     Bloom-Stufe
                   </span>
@@ -451,7 +451,7 @@ const LibraryWithFiltersMockup: React.FC = () => (
                     )}
                   </div>
                 </div>
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-muted-foreground">
                     Ressourcen
                   </span>
@@ -466,7 +466,7 @@ const LibraryWithFiltersMockup: React.FC = () => (
                     ))}
                   </div>
                 </div>
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-muted-foreground">
                     Themen
                   </span>
@@ -527,7 +527,7 @@ const HeroSection: React.FC = () => {
     <section className="relative overflow-hidden bg-background">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-transparent"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -540,7 +540,7 @@ const HeroSection: React.FC = () => {
               {t("landingPage.hero.badge")}
             </button>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight tracking-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight sm:leading-none tracking-tight mb-6">
               {t("landingPage.hero.titlePrefix")}{" "}
               <span className="text-primary">
                 {t("landingPage.hero.titleHighlight")}
@@ -548,7 +548,7 @@ const HeroSection: React.FC = () => {
               {t("landingPage.hero.titleSuffix")}
             </h1>
 
-            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed mb-8 max-w-lg">
+            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed sm:leading-7 mb-8 max-w-lg">
               {t("landingPage.hero.description")}
             </p>
 
@@ -587,7 +587,7 @@ const HeroSection: React.FC = () => {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-primary/5 rounded-2xl blur-2xl"
+              className="absolute -inset-4 bg-linear-to-tr from-primary/10 to-primary/5 rounded-2xl blur-2xl"
             />
             <div className="relative">
               <LibraryCardMockup />
@@ -618,7 +618,7 @@ const TrustSection: React.FC = () => {
             rel="noopener noreferrer"
             className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity"
           >
-            <div className="flex h-14 items-center justify-center rounded-lg bg-white px-4 shadow-sm ring-1 ring-border">
+            <div className="flex h-14 items-center justify-center rounded-lg bg-white px-4 shadow-xs ring-1 ring-border">
               <img
                 src="/tum-logo.png"
                 alt={t("landingPage.trust.tum")}
@@ -635,7 +635,7 @@ const TrustSection: React.FC = () => {
             rel="noopener noreferrer"
             className="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity"
           >
-            <div className="flex h-14 items-center justify-center rounded-lg bg-white px-4 shadow-sm ring-1 ring-border">
+            <div className="flex h-14 items-center justify-center rounded-lg bg-white px-4 shadow-xs ring-1 ring-border">
               <img
                 src="/aet-logo.png"
                 alt={t("landingPage.trust.aet")}
@@ -677,7 +677,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({
       {description}
     </p>
     {imagePlaceholder && (
-      <div className="mt-4 rounded-lg overflow-hidden border border-border bg-muted/50 aspect-[16/9] flex items-center justify-center text-muted-foreground text-xs">
+      <div className="mt-4 rounded-lg overflow-hidden border border-border bg-muted/50 aspect-video flex items-center justify-center text-muted-foreground text-xs">
         {imagePlaceholder}
       </div>
     )}
@@ -773,7 +773,7 @@ const FeatureImageRow: React.FC<{
         </Button>
       </div>
       <div className="flex-1 w-full">
-        <div className="rounded-xl border border-border bg-card overflow-hidden shadow-lg aspect-[4/3]">
+        <div className="rounded-xl border border-border bg-card overflow-hidden shadow-lg aspect-4/3">
           {imageContent}
         </div>
       </div>
@@ -821,7 +821,7 @@ const CtaSection: React.FC = () => {
   return (
     <section className="bg-primary text-primary-foreground py-20 sm:py-28">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-        <h2 className="text-3xl sm:text-4xl font-bold mb-5 leading-tight">
+        <h2 className="text-3xl sm:text-4xl font-bold mb-5 leading-tight sm:leading-10">
           {t("landingPage.cta.title")}
         </h2>
         <p className="text-lg opacity-80 mb-10 leading-relaxed">

@@ -344,7 +344,7 @@ export const LessonPlanFavouritesTab: React.FC = () => {
       />
 
       {showFilters && (
-        <div className="border border-border rounded-lg p-4 space-y-5 bg-muted/20">
+        <div className="border border-border rounded-lg p-4 bg-muted/20">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <RangeFilterSlider
               icon={Clock}
@@ -518,7 +518,7 @@ export const LessonPlanFavouritesTab: React.FC = () => {
 
                   {/* Expanded activity sub-rows */}
                   {isExpanded && (
-                    <div className="bg-muted/10 border-t border-border/50">
+                    <div className="bg-muted/10">
                       {plan.activities.map((activity, idx) => (
                         <ActivitySubRow
                           key={`${plan.favourite.id}-${activity.id || idx}`}

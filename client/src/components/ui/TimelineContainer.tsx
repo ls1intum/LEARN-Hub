@@ -19,7 +19,7 @@ export const TimelineContainer: React.FC<TimelineContainerProps> = ({
   return (
     <div className={`relative ${className}`}>
       {/* Timeline Line */}
-      <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/30 via-primary/50 to-primary/30"></div>
+      <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-linear-to-b from-primary/30 via-primary/50 to-primary/30"></div>
 
       {/* Timeline Items */}
       <div className="space-y-4">{children}</div>
@@ -53,7 +53,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({
   return (
     <div className={`relative flex items-start gap-4 ${className}`}>
       {/* Timeline Dot */}
-      <div className="relative z-10 flex-shrink-0 w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center border-2 border-primary/20">
+      <div className="relative z-10 shrink-0 w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center border-2 border-primary/20">
         <div className="w-3 h-3 bg-primary rounded-full"></div>
       </div>
 

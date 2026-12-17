@@ -25,7 +25,7 @@ export const PriorityToggle: React.FC<PriorityToggleProps> = ({
         <button
           type="button"
           onClick={() => onToggle(category)}
-          className={`inline-flex items-center justify-center transition-all duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded ${className}`}
+          className={`inline-flex items-center justify-center transition-all duration-200 hover:scale-110 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded ${className}`}
           aria-label={`Toggle priority for ${category}`}
         >
           {isPriority ? (

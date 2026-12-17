@@ -241,7 +241,7 @@ export const ActivityForm: React.FC<ActivityFormProps> = ({
           value={formData.description}
           onChange={(e) => updateField("description", e.target.value)}
           placeholder={t("activityForm.enterDescription")}
-          className="w-full min-h-[100px] px-3 py-2 border border-input bg-background rounded-md text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full min-h-[100px] px-3 py-2 border border-input bg-background rounded-md text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           maxLength={1000}
         />
         <p className="text-xs text-muted-foreground mt-1">

@@ -277,7 +277,7 @@ export const UserManagementPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-card p-6 rounded-lg shadow-sm border border-border">
+      <div className="bg-card p-6 rounded-lg shadow-xs border border-border">
         {/* Messages */}
         {message && (
           <Alert className="mb-4 border-green-500/50 bg-green-500/10">

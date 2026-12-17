@@ -484,7 +484,7 @@ export const LoginPage: React.FC = () => {
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value={activeTab} className="space-y-6">
+            <TabsContent value={activeTab}>
               <div className="space-y-4">
                 <div className="text-center">
                   <h3 className="text-lg font-semibold text-foreground mb-2">

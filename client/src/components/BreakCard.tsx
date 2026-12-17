@@ -24,16 +24,16 @@ export const BreakCard: React.FC<BreakCardProps> = ({
     <div
       className={`${
         isBetweenActivities
-          ? "bg-gradient-to-br from-blue-50/80 to-amber-50/60 dark:from-blue-900/20 dark:to-amber-900/10 border-2 border-dashed border-blue-300/60 dark:border-blue-700/60"
+          ? "bg-linear-to-br from-blue-50/80 to-amber-50/60 dark:from-blue-900/20 dark:to-amber-900/10 border-2 border-dashed border-blue-300/60 dark:border-blue-700/60"
           : "bg-blue-50/50 dark:bg-blue-900/10 border border-blue-200/50 dark:border-blue-800/50"
       } rounded-lg p-3 group hover:bg-blue-50/70 dark:hover:bg-blue-900/20 transition-colors ${compact ? "p-2" : "p-3"}`}
     >
       <div className="flex items-start gap-3">
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <div
             className={`${
               isBetweenActivities
-                ? "w-7 h-7 bg-gradient-to-br from-blue-100 to-amber-100 dark:from-blue-900/30 dark:to-amber-900/30"
+                ? "w-7 h-7 bg-linear-to-br from-blue-100 to-amber-100 dark:from-blue-900/30 dark:to-amber-900/30"
                 : "w-6 h-6 bg-blue-100/80 dark:bg-blue-900/20"
             } rounded-full flex items-center justify-center group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30 transition-colors`}
           >

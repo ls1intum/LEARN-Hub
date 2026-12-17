@@ -175,7 +175,7 @@ const ImageRegenerationBar: React.FC<{
   };
 
   return (
-    <div className="flex flex-col gap-1.5 mb-3">
+    <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/30 px-3 py-2">
         <Select
           value={String(selectedPosition)}
@@ -447,7 +447,7 @@ export const MarkdownEditorWithPreview: React.FC<
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 h-[calc(100vh-16rem)]">
         {/* Left: Editor (rich or source) */}
         <Card className="flex flex-col min-h-0">
-          <CardHeader className="pb-2 flex-shrink-0">
+          <CardHeader className="pb-2 shrink-0">
             <CardTitle className="flex items-center gap-2 text-base">
               {editorMode === "rich" ? (
                 <PenLine className="h-4 w-4" />
@@ -502,7 +502,7 @@ export const MarkdownEditorWithPreview: React.FC<
                 onChange={handleMarkdownChange}
                 onCopy={handleMarkdownCopy}
                 onCut={handleMarkdownCut}
-                className="w-full h-full min-h-[400px] resize-none rounded-md border border-input bg-background px-3 py-2 text-sm font-mono ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="w-full h-full min-h-[400px] resize-none rounded-md border border-input bg-background px-3 py-2 text-sm font-mono ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 placeholder="# Artikulationsschema&#10;&#10;**Thema:** ...&#10;&#10;| Zeit | Phase | Handlungsschritte | Sozialform | Kompetenzen | Medien/Material |&#10;|------|-------|-------------------|------------|-------------|-----------------|&#10;| 5 min | Einstieg | ... | Plenum | ... | ... |"
               />
             )}
@@ -511,7 +511,7 @@ export const MarkdownEditorWithPreview: React.FC<
 
         {/* Right: PDF Preview (desktop only) */}
         <Card className="hidden lg:flex flex-col min-h-0">
-          <CardHeader className="pb-2 flex-shrink-0">
+          <CardHeader className="pb-2 shrink-0">
             <CardTitle className="flex items-center gap-2 text-base">
               <Eye className="h-4 w-4" />
               {t("markdownEditor.pdfPreview")}
@@ -543,7 +543,7 @@ export const MarkdownEditorWithPreview: React.FC<
       {/* Mobile: PDF Preview Dialog */}
       <Dialog open={isPreviewModalOpen} onOpenChange={setIsPreviewModalOpen}>
         <DialogContent className="w-[calc(100vw-1rem)] max-w-[calc(100vw-1rem)] h-[85vh] overflow-x-hidden flex flex-col p-0">
-          <DialogHeader className="px-6 pt-6 pb-2 flex-shrink-0">
+          <DialogHeader className="px-6 pt-6 pb-2 shrink-0">
             <DialogTitle className="flex items-center gap-2">
               <Eye className="h-4 w-4" />
               {t("markdownEditor.pdfPreview")}

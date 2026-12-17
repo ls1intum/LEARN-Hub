@@ -49,12 +49,12 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
             size="icon"
             onClick={onBack}
             aria-label="Previous step"
-            className="h-9 w-9 flex-shrink-0"
+            className="h-9 w-9 shrink-0"
           >
             <ArrowLeft className="h-4 w-4" />
           </Button>
         ) : (
-          <div className="w-9 flex-shrink-0" />
+          <div className="w-9 shrink-0" />
         )}
 
         {/* Step circles */}
@@ -69,7 +69,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                     idx < currentStepIndex &&
                       "bg-primary text-primary-foreground shadow-md shadow-primary/20",
                     idx === currentStepIndex &&
-                      "bg-primary text-primary-foreground ring-[3px] ring-primary/20 shadow-md shadow-primary/20",
+                      "bg-primary text-primary-foreground ring-3 ring-primary/20 shadow-md shadow-primary/20",
                     idx > currentStepIndex &&
                       "bg-muted text-muted-foreground border border-border",
                   )}
@@ -117,7 +117,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
             size={onForward.size}
             disabled={onForward.disabled || onForward.loading}
             aria-label={onForward.ariaLabel}
-            className={cn("flex-shrink-0 gap-2", onForward.className)}
+            className={cn("shrink-0 gap-2", onForward.className)}
           >
             {!(onForward.size === "icon" && !onForward.loading) &&
               (onForward.loading
@@ -127,7 +127,7 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
               (onForward.icon || <ArrowRight className="h-4 w-4" />)}
           </Button>
         ) : (
-          <div className="w-9 flex-shrink-0" />
+          <div className="w-9 shrink-0" />
         )}
       </div>
     </div>

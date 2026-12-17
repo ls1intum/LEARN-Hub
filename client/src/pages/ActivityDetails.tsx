@@ -491,13 +491,13 @@ export const ActivityDetails: React.FC = () => {
 
       {/* Hero header */}
       {activity.thumbnailUrl ? (
-        <div className="relative flex flex-col rounded-xl border border-primary/10 overflow-hidden min-h-[12rem] sm:min-h-[16rem]">
+        <div className="relative flex flex-col rounded-xl border border-primary/10 overflow-hidden min-h-48 sm:min-h-64">
           <img
             src={`${activity.thumbnailUrl}?width=1200`}
             alt=""
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
 
           {/* Actions pinned to top-right */}
           <div className="relative flex justify-end p-3">
@@ -569,7 +569,7 @@ export const ActivityDetails: React.FC = () => {
 
           {/* Title + chips at bottom */}
           <div className="relative mt-auto px-5 pb-5 pt-8 space-y-3">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white drop-shadow">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white drop-shadow-sm">
               {activity.name}
             </h1>
             <div className="flex flex-wrap gap-2 text-xs">
@@ -649,7 +649,7 @@ export const ActivityDetails: React.FC = () => {
       ) : (
         <div className="rounded-xl border border-primary/10 overflow-hidden bg-primary/5 px-5 py-5 space-y-4">
           {/* No-thumbnail: title + actions + chips */}
-          <div className="space-y-3">
+          <div>
             <div className="flex items-start justify-between gap-3">
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                 {activity.name}
@@ -837,7 +837,7 @@ export const ActivityDetails: React.FC = () => {
 
           {/* Learning Level */}
           {activity.bloomLevel && bloomIndex >= 0 && (
-            <section className="space-y-4">
+            <section className="flex flex-col gap-4">
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-semibold text-foreground">
                   {t("activityDetails.bloomLevel")}
@@ -867,7 +867,7 @@ export const ActivityDetails: React.FC = () => {
               </div>
 
               {/* Mobile: badge */}
-              <span className="sm:hidden inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary">
+              <span className="sm:hidden inline-flex self-start items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary">
                 <Check className="h-3.5 w-3.5 shrink-0" />
                 {t("activityDetails.bloomStage", {
                   current: bloomIndex + 1,

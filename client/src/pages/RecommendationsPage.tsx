@@ -251,7 +251,7 @@ export const RecommendationsPage: React.FC = () => {
         <ErrorDisplay error={error} onRetry={refetch} />
 
         {showResults ? (
-          <div className="space-y-6">
+          <div>
             <LoadingState
               isLoading={isLoading}
               fallback={<RecommendationResultsSkeleton />}
@@ -260,7 +260,7 @@ export const RecommendationsPage: React.FC = () => {
             </LoadingState>
           </div>
         ) : (
-          <div className="mt-8">
+          <div>
             <ErrorDisplay
               error={(form.errors as Record<string, string>).general}
             />

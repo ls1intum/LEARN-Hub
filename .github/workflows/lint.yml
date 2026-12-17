@@ -29,7 +29,7 @@ jobs:
         run: ./mvnw -B spotless:check
 
   lint-client:
-    name: Lint Client
+    name: Lint & Type Check Client
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -52,3 +52,7 @@ jobs:
 
       - name: Run ESLint
         run: npm run lint
+
+      - name: Type check
+        if: ${{ !cancelled() }}
+        run: npm run typecheck

@@ -360,7 +360,7 @@ export const LibraryPage: React.FC = () => {
 
   return (
     <div className="w-full space-y-4 py-6">
-      <Breadcrumb items={[{ label: t("nav.library") }]} className="mb-4" />
+      <Breadcrumb items={[{ label: t("nav.library") }]} />
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>

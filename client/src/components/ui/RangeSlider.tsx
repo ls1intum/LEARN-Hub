@@ -40,7 +40,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
         step={step}
         value={value}
         onChange={(e) => onChange(parseInt(e.target.value))}
-        className="w-full h-2 bg-gradient-to-r from-muted to-muted rounded-lg appearance-none cursor-pointer accent-primary"
+        className="block w-full h-2 rounded-lg appearance-none cursor-pointer accent-primary"
         style={{
           background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${((value - min) / (max - min)) * 100}%, hsl(var(--muted)) ${((value - min) / (max - min)) * 100}%, hsl(var(--muted)) 100%)`,
         }}

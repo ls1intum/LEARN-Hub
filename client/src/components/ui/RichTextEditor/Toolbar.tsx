@@ -320,7 +320,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({ editor }) => {
             value={htmlDraft}
             onChange={(e) => setHtmlDraft(e.target.value)}
             placeholder='<iframe src="..." width="560" height="315"></iframe>'
-            className="w-full h-48 font-mono text-sm rounded-md border border-input bg-background px-3 py-2 resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="w-full h-48 font-mono text-sm rounded-md border border-input bg-background px-3 py-2 placeholder:text-gray-400 resize-y focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             spellCheck={false}
           />
           <DialogFooter>

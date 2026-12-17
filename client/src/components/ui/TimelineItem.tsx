@@ -37,7 +37,7 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({
       <CardContent className="p-4">
         <div className="flex items-start gap-4">
           {/* Step Number */}
-          <div className="flex-shrink-0 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold">
+          <div className="shrink-0 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold">
             {stepNumber}
           </div>
 

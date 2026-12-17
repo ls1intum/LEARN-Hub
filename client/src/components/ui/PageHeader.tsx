@@ -34,7 +34,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
               size="icon"
               onClick={onBack}
               aria-label="Go back"
-              className="h-9 w-9 flex-shrink-0"
+              className="h-9 w-9 shrink-0"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
@@ -55,7 +55,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         )}
       </div>
       {children && (
-        <div className="flex items-center gap-2 flex-shrink-0">{children}</div>
+        <div className="flex items-center gap-2 shrink-0">{children}</div>
       )}
     </div>
   );

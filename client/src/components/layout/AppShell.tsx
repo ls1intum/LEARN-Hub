@@ -87,7 +87,7 @@ const UserAvatarDropdown: React.FC<UserAvatarDropdownProps> = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          className="rounded-full transition-all outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground/50"
+          className="rounded-full transition-all outline-hidden focus-visible:ring-2 focus-visible:ring-primary-foreground/50"
           aria-label={t("header.userMenu")}
         >
           <AvatarCircle initials={initials} />
@@ -95,7 +95,7 @@ const UserAvatarDropdown: React.FC<UserAvatarDropdownProps> = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent side="bottom" align="end" className="w-56">
         <DropdownMenuLabel className="font-normal">
-          <div className="flex flex-col space-y-1">
+          <div className="flex flex-col gap-1">
             <p className="text-sm font-medium leading-none">{displayName}</p>
             {user?.email && (
               <p className="text-xs leading-none text-muted-foreground">
@@ -143,7 +143,7 @@ const SharedHeader: React.FC = () => {
   };
 
   return (
-    <header className="app-header h-[3.75rem] shrink-0 text-primary-foreground z-50 relative">
+    <header className="app-header h-15 shrink-0 text-primary-foreground z-50 relative">
       <div className="mx-auto flex h-full items-center gap-2 px-3 sm:px-4">
         {/* Burger - mobile only, only when a sidebar route is active */}
         {hasSidebar && (
@@ -166,7 +166,7 @@ const SharedHeader: React.FC = () => {
             alt="LEARN-Hub"
             className="h-7 w-7 rounded-lg border border-white/20 bg-white/10 p-0.5"
           />
-          <span className="font-bold text-sm sm:text-base tracking-tight leading-none">
+          <span className="font-bold text-sm sm:text-base tracking-tight leading-none sm:leading-6">
             LEARN-Hub
           </span>
           <span className="text-[10px] font-medium opacity-60 leading-none hidden sm:block">

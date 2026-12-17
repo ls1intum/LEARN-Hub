@@ -68,7 +68,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
     editorProps: {
       attributes: {
         class:
-          "prose prose-sm max-w-none focus:outline-none min-h-[400px] px-4 py-3",
+          "prose prose-sm max-w-none focus:outline-hidden min-h-[400px] px-4 py-3",
       },
     },
   });

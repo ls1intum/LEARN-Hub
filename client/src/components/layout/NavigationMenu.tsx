@@ -30,7 +30,7 @@ export const NavigationMenu: React.FC<NavigationMenuProps> = ({
 }) => {
   return (
     <nav className={`px-2 py-4 ${className}`} aria-label="Main navigation">
-      <div className="space-y-1" role="list">
+      <div className="flex flex-col gap-1" role="list">
         {tabs.map((tab) => (
           <NavigationItem
             key={tab.id}

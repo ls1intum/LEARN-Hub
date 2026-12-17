@@ -207,7 +207,7 @@ const UploadModal: React.FC<UploadModalProps> = ({
           {/* File error */}
           {fileError && (
             <div className="flex items-start gap-2 text-destructive text-sm">
-              <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+              <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
               <span>{fileError}</span>
             </div>
           )}
@@ -215,7 +215,7 @@ const UploadModal: React.FC<UploadModalProps> = ({
           {/* Upload error */}
           {uploadError && (
             <div className="flex items-start gap-2 text-destructive text-sm bg-destructive/5 border border-destructive/20 rounded-md p-3">
-              <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+              <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
               <span>{uploadError}</span>
             </div>
           )}
@@ -302,7 +302,7 @@ const PendingCard: React.FC<PendingCardProps> = ({ activity, onDelete }) => {
           : "border-border bg-card"
       }`}
     >
-      <div className="flex-shrink-0 mt-0.5">
+      <div className="shrink-0 mt-0.5">
         {hasError ? (
           <TriangleAlert className="h-5 w-5 text-destructive" />
         ) : (
@@ -328,7 +328,7 @@ const PendingCard: React.FC<PendingCardProps> = ({ activity, onDelete }) => {
       <Button
         variant="ghost"
         size="icon"
-        className="flex-shrink-0 h-8 w-8 text-muted-foreground hover:text-destructive"
+        className="shrink-0 h-8 w-8 text-muted-foreground hover:text-destructive"
         onClick={() => onDelete(activity.id)}
         title={t("common.delete")}
       >
@@ -367,7 +367,7 @@ const DraftCard: React.FC<DraftCardProps> = ({
 
   return (
     <div className="border border-border rounded-lg p-4 bg-card flex flex-col sm:flex-row sm:items-center gap-3">
-      <div className="flex-shrink-0 hidden sm:block">
+      <div className="shrink-0 hidden sm:block">
         <CheckCircle2 className="h-8 w-8 text-green-500" />
       </div>
       <div
@@ -406,7 +406,7 @@ const DraftCard: React.FC<DraftCardProps> = ({
             </p>
           )}
       </div>
-      <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         <Button
           variant="ghost"
           size="icon"
@@ -596,7 +596,7 @@ export const DraftsPage: React.FC = () => {
 
       {error && (
         <div className="flex items-start gap-2 text-destructive text-sm bg-destructive/5 border border-destructive/20 rounded-md p-4">
-          <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
           {error}
         </div>
       )}

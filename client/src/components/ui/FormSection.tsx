@@ -17,7 +17,7 @@ export const FormSection: React.FC<FormSectionProps> = ({
 }) => {
   return (
     <Card
-      className={`border-l-4 border-l-primary/50 bg-gradient-to-br from-background via-background to-primary/5 transition-all duration-300 hover:shadow-md hover:border-l-primary ${className}`}
+      className={`border-l-4 border-l-primary/50 bg-linear-to-br from-background via-background to-primary/5 transition-all duration-300 hover:shadow-md hover:border-l-primary ${className}`}
     >
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-2 text-lg">

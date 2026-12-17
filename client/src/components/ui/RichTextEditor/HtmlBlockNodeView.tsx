@@ -80,7 +80,7 @@ export const HtmlBlockNodeView: React.FC<NodeViewProps> = ({
           <textarea
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            className="w-full h-48 font-mono text-sm rounded-md border border-input bg-background px-3 py-2 resize-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="w-full h-48 font-mono text-sm rounded-md border border-input bg-background px-3 py-2 resize-y focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             spellCheck={false}
           />
           <DialogFooter>
