@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -81,10 +82,22 @@ class AuthServiceCodeAttemptsTest {
 	@Test
 	void newCodeWorksAfterBlockedCode() {
 		enterWrongCodeThreeTimes(requestCode());
+		jdbcTemplate.update("UPDATE verification_codes SET created_at = created_at - INTERVAL '30' SECOND");
 
 		String newCode = requestCode();
 
 		assertThat(authService.verifyCode(verifyRequest(newCode))).isEqualTo(teacher);
+	}
+
+	@Test
+	void secondCodeRequestWithinWaitIsRejected() {
+		String code = requestCode();
+
+		assertThatThrownBy(() -> authService.requestVerificationCode(teacher.getEmail()))
+				.hasMessage("Please wait 30 seconds before requesting a new code");
+
+		verify(emailService, times(1)).sendVerificationCode(any(), any(), any());
+		assertThat(authService.verifyCode(verifyRequest(code))).isEqualTo(teacher);
 	}
 
 	private String requestCode() {

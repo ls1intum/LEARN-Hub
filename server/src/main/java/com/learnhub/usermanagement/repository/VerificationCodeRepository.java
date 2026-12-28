@@ -19,6 +19,8 @@ public interface VerificationCodeRepository extends JpaRepository<VerificationCo
 
 	List<VerificationCode> findByUserId(UUID userId);
 
+	boolean existsByUserIdAndCreatedAtAfter(UUID userId, LocalDateTime time);
+
 	/**
 	 * Counts and increases login attempt
 	 *
