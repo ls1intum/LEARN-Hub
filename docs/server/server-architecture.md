@@ -45,7 +45,7 @@ The system implements Spring Security session-based authentication:
 
 **All Users**: Successful login creates a server-side session persisted via Spring Session JDBC and identified by an `HttpOnly` session cookie. The SPA fetches a CSRF token and sends it on mutating requests.
 
-**Teacher Registration**: Email verification codes (6-digit, 10-minute expiry, 3-attempt limit) reduce onboarding friction.
+**Teacher Registration**: Email verification codes (6-digit, 10-minute expiry, 3-attempt limit) reduce onboarding friction. A new code can be requested every 30 seconds.
 
 **Spring Security**: Configures endpoint access rules, session management, CSRF protection, and role-based authorisation (`TEACHER` and `ADMIN` roles).
 

@@ -13,7 +13,7 @@ RESTful API providing activity recommendations with transparent scoring, lesson 
 
 **Admin Access**: Email/password authentication for full system access (activity creation, user management, PDF upload).
 
-**Teacher Access**: Email verification codes (6-digit, 10-minute expiry, 3-attempt limit) OR password authentication for activity discovery, lesson planning, and favourites management.
+**Teacher Access**: Email verification codes (6-digit, 10-minute expiry, 3-attempt limit) OR password authentication for activity discovery, lesson planning, and favourites management. A new code can be requested every 30 seconds.
 
 Both roles use **Spring Security session cookies** (`LEARNHUBSESSION`). On login the server creates a server-side session and sets an `HttpOnly` cookie; the client attaches `X-XSRF-TOKEN` on mutating requests.
 

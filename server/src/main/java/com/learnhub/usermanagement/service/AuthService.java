@@ -9,6 +9,8 @@ import com.learnhub.usermanagement.entity.VerificationCode;
 import com.learnhub.usermanagement.entity.enums.UserRole;
 import com.learnhub.usermanagement.repository.UserRepository;
 import com.learnhub.usermanagement.repository.VerificationCodeRepository;
+import java.security.SecureRandom;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -19,11 +21,18 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
 
 @Service
 public class AuthService {
 
 	private static final Logger logger = LoggerFactory.getLogger(AuthService.class);
+
+	private static final int MAX_CODE_ATTEMPTS = 3;
+
+	private static final Duration CODE_REQUEST_WAIT = Duration.ofSeconds(30);
+
+	private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
 	@Autowired
 	private UserRepository userRepository;
@@ -36,6 +45,9 @@ public class AuthService {
 
 	@Autowired
 	private EmailService emailService;
+
+	@Autowired
+	private TransactionTemplate transactionTemplate;
 
 	public UserResponse registerTeacher(TeacherRegistrationRequest request) {
 		if (userRepository.existsByEmail(request.getEmail())) {
@@ -50,9 +62,7 @@ public class AuthService {
 		user = userRepository.save(user);
 
 		// Generate and send verification code
-		String code = generateVerificationCode();
-		saveVerificationCode(user.getId(), code);
-		emailService.sendVerificationCode(user.getEmail(), code, user.getFirstName());
+		issueCode(user);
 
 		return mapToUserResponse(user);
 	}
@@ -63,9 +73,7 @@ public class AuthService {
 
 		// For teachers without password, generate and send verification code
 		if (user.getPasswordHash() == null) {
-			String code = generateVerificationCode();
-			saveVerificationCode(user.getId(), code);
-			emailService.sendVerificationCode(user.getEmail(), code, user.getFirstName());
+			issueCode(user);
 			throw new RuntimeException("Verification code sent to your email");
 		}
 
@@ -82,8 +90,13 @@ public class AuthService {
 				.orElseThrow(() -> new RuntimeException("User not found"));
 		ensureEmailCodeLoginAllowed(user);
 
+		LocalDateTime now = LocalDateTime.now();
+		if (verificationCodeRepository.claimAttempt(user.getId(), now, MAX_CODE_ATTEMPTS) == 0) {
+			throw new RuntimeException("Invalid or expired verification code");
+		}
+
 		VerificationCode verificationCode = verificationCodeRepository
-				.findByUserIdAndCodeAndUsedAndExpiresAtAfter(user.getId(), request.getCode(), "N", LocalDateTime.now())
+				.findByUserIdAndCodeAndUsedAndExpiresAtAfter(user.getId(), request.getCode(), "N", now)
 				.orElseThrow(() -> new RuntimeException("Invalid or expired verification code"));
 
 		// Mark code as used
@@ -97,9 +110,7 @@ public class AuthService {
 		User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
 		ensureEmailCodeLoginAllowed(user);
 
-		String code = generateVerificationCode();
-		saveVerificationCode(user.getId(), code);
-		emailService.sendVerificationCode(user.getEmail(), code, user.getFirstName());
+		issueCode(user);
 	}
 
 	private void ensureEmailCodeLoginAllowed(User user) {
@@ -108,9 +119,23 @@ public class AuthService {
 		}
 	}
 
+	private void issueCode(User user) {
+		String code = generateVerificationCode();
+		transactionTemplate.executeWithoutResult(status -> {
+			// Serialize requests
+			userRepository.lockById(user.getId());
+			if (verificationCodeRepository.existsByUserIdAndCreatedAtAfter(user.getId(),
+					LocalDateTime.now().minus(CODE_REQUEST_WAIT))) {
+				throw new RuntimeException(
+						"Please wait " + CODE_REQUEST_WAIT.toSeconds() + " seconds before requesting a new code");
+			}
+			saveVerificationCode(user.getId(), code);
+		});
+		emailService.sendVerificationCode(user.getEmail(), code, user.getFirstName());
+	}
+
 	private String generateVerificationCode() {
-		Random random = new Random();
-		return String.format("%06d", random.nextInt(1000000));
+		return String.format("%06d", SECURE_RANDOM.nextInt(1000000));
 	}
 
 	private void saveVerificationCode(UUID userId, String code) {
