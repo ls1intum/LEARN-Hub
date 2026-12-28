@@ -9,6 +9,7 @@ import com.learnhub.usermanagement.entity.VerificationCode;
 import com.learnhub.usermanagement.entity.enums.UserRole;
 import com.learnhub.usermanagement.repository.UserRepository;
 import com.learnhub.usermanagement.repository.VerificationCodeRepository;
+import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -24,6 +25,10 @@ import org.springframework.stereotype.Service;
 public class AuthService {
 
 	private static final Logger logger = LoggerFactory.getLogger(AuthService.class);
+
+	private static final int MAX_CODE_ATTEMPTS = 3;
+
+	private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
 	@Autowired
 	private UserRepository userRepository;
@@ -82,8 +87,13 @@ public class AuthService {
 				.orElseThrow(() -> new RuntimeException("User not found"));
 		ensureEmailCodeLoginAllowed(user);
 
+		LocalDateTime now = LocalDateTime.now();
+		if (verificationCodeRepository.claimAttempt(user.getId(), now, MAX_CODE_ATTEMPTS) == 0) {
+			throw new RuntimeException("Invalid or expired verification code");
+		}
+
 		VerificationCode verificationCode = verificationCodeRepository
-				.findByUserIdAndCodeAndUsedAndExpiresAtAfter(user.getId(), request.getCode(), "N", LocalDateTime.now())
+				.findByUserIdAndCodeAndUsedAndExpiresAtAfter(user.getId(), request.getCode(), "N", now)
 				.orElseThrow(() -> new RuntimeException("Invalid or expired verification code"));
 
 		// Mark code as used
@@ -109,8 +119,7 @@ public class AuthService {
 	}
 
 	private String generateVerificationCode() {
-		Random random = new Random();
-		return String.format("%06d", random.nextInt(1000000));
+		return String.format("%06d", SECURE_RANDOM.nextInt(1000000));
 	}
 
 	private void saveVerificationCode(UUID userId, String code) {
