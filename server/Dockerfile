@@ -5,13 +5,14 @@ FROM maven:3.9-eclipse-temurin-21 AS builder
 
 WORKDIR /app
 
-# Copy pom.xml and download dependencies
+# Copy pom.xml and download dependencies through the Maven Central mirror in settings.xml
 COPY pom.xml .
-RUN mvn dependency:go-offline -B
+COPY .mvn/settings.xml .mvn/settings.xml
+RUN mvn -s .mvn/settings.xml dependency:go-offline -B
 
 # Copy source code and build
 COPY src ./src
-RUN mvn clean package -DskipTests -B
+RUN mvn -s .mvn/settings.xml clean package -DskipTests -B
 
 # Production stage
 FROM eclipse-temurin:21-jre-alpine
